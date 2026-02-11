@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Traffic Sign & Light Detection System</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background-color: #f3f4f6;
+        }
+
+        .header {
+            background-color: #1f2937;
+            color: white;
+            padding: 18px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        .live-btn {
+            background-color: #22c55e;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #111827;
+        }
+
+        .upload-box {
+            margin-top: 15px;
+            padding: 20px;
+            border: 2px dashed #9ca3af;
+            border-radius: 8px;
+            background-color: #f9fafb;
+            text-align: center;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 18px;
+            font-size: 15px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .section {
+            margin-top: 30px;
+        }
+
+        .traffic-light-box {
+            padding: 14px 18px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .red { background-color: #fee2e2; color: #b91c1c; }
+        .yellow { background-color: #fef3c7; color: #92400e; }
+        .green { background-color: #dcfce7; color: #166534; }
+
+        pre {
+            background-color: #f3f4f6;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        img, video {
+            margin-top: 15px;
+            max-width: 100%;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .footer {
+            text-align: center;
+            margin: 25px 0;
+            color: #6b7280;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>🚦 Traffic Sign & Light Detection System</h1>
+    <a href="/live" class="live-btn">▶ Live View</a>
+</div>
+
+<div class="container">
+
+    <h2>Upload Image or Video</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        <div class="upload-box">
+            <p><b>Select Image or Video File</b></p>
+            <input type="file" name="file" accept="image/*,video/*" required>
+        </div>
+        <button type="submit">Analyze</button>
+    </form>
+
+    {% if traffic_light %}
+    <div class="section">
+        <h2>Traffic Light Status</h2>
+        {% if traffic_light == "RED" %}
+            <div class="traffic-light-box red">🔴 RED – STOP</div>
+        {% elif traffic_light == "YELLOW" %}
+            <div class="traffic-light-box yellow">🟡 YELLOW – WAIT</div>
+        {% elif traffic_light == "GREEN" %}
+            <div class="traffic-light-box green">🟢 GREEN – GO</div>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    {% if result %}
+    <div class="section">
+        <h2>Detected Objects</h2>
+        <pre>{{ result }}</pre>
+    </div>
+    {% endif %}
+
+    {% if image %}
+    <div class="section">
+        <h2>Annotated Image</h2>
+        <img src="/static/{{ image }}">
+    </div>
+    {% endif %}
+
+    {% if video %}
+    <div class="section">
+        <h2>Analyzed Video</h2>
+        <video controls>
+            <source src="/static/{{ video }}">
+        </video>
+    </div>
+    {% endif %}
+
+</div>
+
+<div class="footer">
+    YOLOv8 + Flask | Image • Video • Live Detection
+</div>
+
+</body>
+</html>

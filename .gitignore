@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+
+# Uploaded images
+uploads/
+static/result.jpg
+
+# YOLO / ML models
+*.pt
+*.onnx
+*.engine
+
+# HuggingFace / Transformers cache
+models_cache/
+.cache/
+.huggingface/
+
+# Virtual environment
+venv/
+.env
